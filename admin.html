@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2F2FA3">
+<title>Panel Admin PPDB — SMK Ayuda Husada</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/admin.css?v=2">
+</head>
+<body class="adm">
+<div id="muat" aria-hidden="true"></div>
+<div id="login" hidden></div>
+<div id="app" hidden>
+  <div class="shell">
+    <aside class="side" id="side" aria-label="Menu admin"></aside>
+    <div class="kolom-utama">
+      <header class="top">
+        <button class="ikon-btn burger-adm" id="burger" aria-label="Buka menu" aria-controls="side"></button>
+        <h1 id="judul-hal">Dashboard</h1>
+        <a class="lihat-web" href="index.html" target="_blank" rel="noopener"><span class="tx">Lihat Website</span></a>
+        <div class="profil" id="profil"></div>
+      </header>
+      <main id="isi" tabindex="-1"></main>
+    </div>
+  </div>
+  <div class="tabir-adm" id="tabir"></div>
+</div>
+<div id="modal"></div>
+<div id="toast" aria-live="polite"></div>
+<noscript><p style="padding:24px;text-align:center">Aktifkan JavaScript untuk membuka panel admin.</p></noscript>
+<script src="js/config.js"></script>
+<script src="js/admin-core.js"></script>
+<script src="js/admin-pendaftar.js"></script>
+<script src="js/admin-konten.js"></script>
+</body>
+</html>
