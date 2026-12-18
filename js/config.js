@@ -1,7 +1,4 @@
-/* Konfigurasi frontend — satu-satunya berkas yang perlu Anda ubah setelah deploy backend. */
 window.CONFIG = {
-  // Tempel URL Web App Apps Script (berakhiran /exec) di bawah ini.
-  // Selama masih berisi tulisan "GANTI", situs berjalan dalam MODE DEMO (data contoh, tanpa server).
-  GAS_API_URL: 'GANTI_DENGAN_URL_EXEC_GAS_ANDA',
-  TANPA_SW: false   // true = nonaktifkan service worker (PWA) saat pengembangan
+  GAS_API_URL: 'https://script.google.com/macros/s/AKfycbzZJ-e4WlMyEDGTmeEwC_O1cKsVZ25lyQ_3COngPDkzMK5scMzUTc9WKSMDRl5JRF5A/exec',
+  TANPA_SW: false
 };
