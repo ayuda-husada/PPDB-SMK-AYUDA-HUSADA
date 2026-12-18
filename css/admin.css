@@ -104,3 +104,4 @@ table.adm-t{width:100%;border-collapse:collapse;font-size:14.5px}
 @media print{body.adm{background:#fff}.shell{display:block}.side,.top,.bar-alat,.bar-simpan,.tabir-adm,.pager,.no-print{display:none!important}#isi{padding:0}}
 @media(max-width:600px){.hbar .r{grid-template-columns:1fr auto}.hbar .r .tr{grid-column:1/-1;order:3}.hbar .r span.n{white-space:normal}}
 @media(max-width:640px){.tbl.adm-t td{text-align:right;align-items:flex-start}.tbl.adm-t td::before{flex:0 0 36%;text-align:left}.tbl.adm-t td.aksi{justify-content:flex-end}}
+.prev-foto .foto img{object-fit:contain;background:#F4F4FB}

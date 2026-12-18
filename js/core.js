@@ -177,6 +177,11 @@
   P.aksi.menu = function () { P.bukaMenu(); };
   P.aksi['tutup-menu'] = function () { P.tutupMenu(); };
   var MENU = [['beranda', 'Beranda', 'gedung'], ['profil', 'Profil', 'user'], ['fasilitas', 'Fasilitas', 'topi'], ['kegiatan', 'Kegiatan', 'kalender'], ['pengumuman', 'Pengumuman', 'megafon'], ['panduan', 'Panduan', 'berkas'], ['status', 'Cek Status', 'cari']];
+  /* Logo & ikon situs kustom (diatur di Panel Admin → Pengaturan Situs → Profil Sekolah) */
+  P.terapkanLogo = function (s) {
+    $$('.brand .logo').forEach(function (e) { if (s.logo) { e.classList.add('kustom'); e.innerHTML = '<img src="' + esc(s.logo) + '" alt="" referrerpolicy="no-referrer">'; } else { e.classList.remove('kustom'); e.innerHTML = ik('stetoskop'); } });
+    var ik_ = s.ikon || s.logo; if (ik_) { var f = $('link[rel="icon"]'); if (f) { f.href = ik_; f.removeAttribute('type'); } var a = $('link[rel="apple-touch-icon"]'); if (a) a.href = ik_; }
+  };
   P.isiShell = function () {
     var d = P.d; if (!d) return; var s = d.set;
     $$('[data-nama]').forEach(function (e) { e.textContent = s.nama_sekolah; });
@@ -190,6 +195,7 @@
       (s.telp ? '<div class="ikon-baris">' + ik('telp') + '<a href="tel:' + esc(String(s.telp).replace(/[^\d+]/g, '')) + '">' + esc(s.telp) + '</a></div>' : '') + (s.email ? '<div class="ikon-baris">' + ik('mail') + '<a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a></div>' : '') +
       (s.wa ? '<a class="btn kuning kecil" style="margin-top:8px" href="' + waUrl('Halo panitia PPDB ' + s.nama_sekolah) + '" target="_blank" rel="noopener noreferrer">' + ik('chat') + ' WhatsApp CS</a>' : '') + '<div id="pasang-app" hidden style="margin-top:10px"><button class="btn out-putih kecil" data-act="pasang-app">' + ik('unduh') + ' Pasang Aplikasi</button></div></div></div>' +
       '<div class="hak"><span>© ' + new Date().getFullYear() + ' ' + esc(s.nama_sekolah) + '. Seluruh hak cipta dilindungi.</span><span>PPDB Online ' + esc(s.tahun_ajaran) + ' • <a href="admin.html">Panel Admin</a></span></div></div>';
+    P.terapkanLogo(s);
     var wa = $('#fab-wa'); if (wa) { if (s.wa) { wa.href = waUrl('Halo panitia PPDB ' + s.nama_sekolah); wa.hidden = false; } else wa.hidden = true; }
     P.hooks.forEach(function (h) { try { h(d); } catch (e) { } });
     if (P._pasang) { var pa = $('#pasang-app'); if (pa) pa.hidden = false; }
@@ -205,7 +211,11 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { P.tutupMenu(); var lb = $('.lightbox'); if (lb) lb.remove(); }
   });
-  document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.closest('.foto')) t.remove(); }, true);
+  document.addEventListener('error', function (e) {
+    var t = e.target; if (!t || t.tagName !== 'IMG') return;
+    if (t.closest('.foto')) t.remove();
+    else { var lg = t.closest('.logo'); if (lg) { lg.classList.remove('kustom'); lg.innerHTML = ik('stetoskop'); } }       // logo kustom gagal dimuat → logo bawaan
+  }, true);
 
   /* ---------- Boot ---------- */
   function boot() {

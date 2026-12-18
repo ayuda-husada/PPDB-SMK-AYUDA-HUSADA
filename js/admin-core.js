@@ -34,7 +34,7 @@
   function tglWaktu(s) { var m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/); return m ? (+m[3]) + ' ' + BLN[+m[2] - 1] + ' ' + m[1] + ', ' + m[4] + '.' + m[5] + ' WIB' : tgl(s); }
   function awan() { return '<svg class="awan" viewBox="0 0 90 70" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 54a14 14 0 0 1-1-28 20 20 0 0 1 38-4 16 16 0 0 1 8 32z"/><path d="M34 38v.01M54 38v.01M38 46c4 4 10 4 14 0"/></svg>'; }
   function foto(url, ikon) { return '<span class="foto thumb"><span class="ikon">' + ik(ikon || 'gambar') + '</span>' + (url ? '<img src="' + esc(url) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '') + '</span>'; }
-  function thumbDrive(u) { u = String(u || '').trim(); var m = u.match(/drive\.google\.com\/file\/d\/([\w-]{20,})/) || u.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?[^#]*id=([\w-]{20,})/); return m ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w400' : (/^https?:\/\//i.test(u) ? u : ''); }
+  function thumbDrive(u) { u = String(u || '').trim(); if (/^icons\/[\w.\-]+$/i.test(u)) return u; var m = u.match(/drive\.google\.com\/file\/d\/([\w-]{20,})/) || u.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?[^#]*id=([\w-]{20,})/); return m ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w400' : (/^https?:\/\//i.test(u) ? u : ''); }
   document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.closest('.foto')) t.remove(); }, true);
   var STATUS = ['Baru', 'Terverifikasi', 'Diterima', 'Cadangan', 'Ditolak'];
   function pill(s) { return '<span class="pill ' + esc(s) + '">' + esc(s) + '</span>'; }
@@ -99,7 +99,7 @@
   /* ---------- Login ---------- */
   function tampilLogin(pesan) {
     $('#app').hidden = true; var l = $('#login'); l.hidden = false;
-    l.innerHTML = '<form class="kartu-login" id="f-login" novalidate><span class="doodle">Halo, Panitia!</span><div class="logo-b">' + ik('stetoskop') + '</div><h1>Panel Admin PPDB</h1><p class="muted" style="margin-bottom:20px">SMK Ayuda Husada</p>' +
+    l.innerHTML = '<form class="kartu-login" id="f-login" novalidate><span class="doodle">Halo, Panitia!</span><div class="logo-b' + (ADM.logoUrl ? ' kustom' : '') + '">' + logoIsi() + '</div><h1>Panel Admin PPDB</h1><p class="muted" style="margin-bottom:20px">SMK Ayuda Husada</p>' +
       (DEMO ? '<div class="notif warn" style="text-align:left">' + ik('peringatan') + '<span>Backend belum dihubungkan. Isi <b>GAS_API_URL</b> pada <code>js/config.js</code> terlebih dahulu.</span></div>' : '') +
       '<div class="notif bad" id="l-galat" role="alert" style="text-align:left"' + (pesan ? '' : ' hidden') + '>' + ik('peringatan') + '<span>' + esc(pesan || '') + '</span></div>' +
       '<div class="fld"><label class="l" for="l-u">Username</label><input class="inp" id="l-u" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>' +
@@ -117,13 +117,23 @@
     };
     setTimeout(function () { var u = $('#l-u'); if (u) u.focus(); }, 50);
   }
+  /* logo & ikon kustom: dibaca dari cache situs publik (satu asal), diperbarui saat pengaturan dimuat/disimpan */
+  ADM.logoUrl = ''; ADM.ikonUrl = '';
+  try { var cp = JSON.parse(localStorage.getItem('ppdb_pub_v1') || 'null'); if (cp && cp.d && cp.d.set) { ADM.logoUrl = thumbDrive(cp.d.set.logo) || ''; ADM.ikonUrl = thumbDrive(cp.d.set.ikon) || ''; } } catch (e) { }
+  function logoIsi() { return ADM.logoUrl ? '<img src="' + esc(ADM.logoUrl) + '" alt="" referrerpolicy="no-referrer">' : ik('stetoskop'); }
+  ADM.setLogo = function (logo, ikon) {
+    ADM.logoUrl = thumbDrive(logo) || ''; ADM.ikonUrl = thumbDrive(ikon) || '';
+    $$('.logo-b,.side .merek .logo').forEach(function (e) { e.classList.toggle('kustom', !!ADM.logoUrl); e.innerHTML = logoIsi(); });
+    var f = ADM.ikonUrl || ADM.logoUrl; if (f) { var l = $('link[rel="icon"]'); if (l) { l.href = f; l.removeAttribute('type'); } }
+  };
+  document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG') { var lg = t.closest('.logo-b,.logo'); if (lg) { lg.classList.remove('kustom'); lg.innerHTML = ik('stetoskop'); } } }, true);
   ADM.paksaKeluar = function (pesan) { API.token = ''; ADM.user = null; ADM.S = { p: null, tp: 0, meta: null }; try { sessionStorage.removeItem('adm_tok'); sessionStorage.removeItem('adm_user'); } catch (e) { } tampilLogin(pesan); };
   ADM.keluar = function () { API.panggil('auth.keluar', {}, { diam: true }).then(function () { }, function () { }); ADM.paksaKeluar(''); };
 
   /* ---------- Cangkang & router ---------- */
   var MENU = [['dashboard', 'Dashboard', 'dashboard', '#/'], ['pendaftar', 'Pendaftar', 'group', '#/pendaftar'], ['pengumuman', 'Pengumuman', 'megafon', '#/konten/pengumuman'], ['kegiatan', 'Kegiatan', 'kalender', '#/konten/kegiatan'], ['testimoni', 'Testimoni', 'kutip', '#/konten/testimoni'], ['fasilitas', 'Fasilitas', 'gedung', '#/konten/fasilitas'], ['jadwal', 'Jadwal & Panduan', 'berkas', '#/konten/jadwal'], ['pengaturan', 'Pengaturan Situs', 'setelan', '#/pengaturan'], ['laporan', 'Laporan', 'grafik', '#/laporan']];
   function bangunCangkang() {
-    $('#side').innerHTML = '<a class="merek" href="#/"><span class="logo">' + ik('stetoskop') + '</span><span><b>Ayuda Husada</b><small>Admin PPDB</small></span></a><nav>' + MENU.map(function (m) { return '<a class="nv" href="' + m[3] + '" data-m="' + m[0] + '">' + ik(m[2]) + '<span>' + m[1] + '</span>' + (m[0] === 'pendaftar' ? '<span class="lenc" id="lenc-baru" hidden></span>' : '') + '</a>'; }).join('') + '</nav><div class="keluar"><button class="nv" id="btn-keluar">' + ik('keluar') + '<span>Keluar</span></button></div>';
+    $('#side').innerHTML = '<a class="merek" href="#/"><span class="logo' + (ADM.logoUrl ? ' kustom' : '') + '">' + logoIsi() + '</span><span><b>Ayuda Husada</b><small>Admin PPDB</small></span></a><nav>' + MENU.map(function (m) { return '<a class="nv" href="' + m[3] + '" data-m="' + m[0] + '">' + ik(m[2]) + '<span>' + m[1] + '</span>' + (m[0] === 'pendaftar' ? '<span class="lenc" id="lenc-baru" hidden></span>' : '') + '</a>'; }).join('') + '</nav><div class="keluar"><button class="nv" id="btn-keluar">' + ik('keluar') + '<span>Keluar</span></button></div>';
     var u = ADM.user || { nama: 'Admin', role: 'admin' };
     $('#profil').innerHTML = '<span class="av">' + esc((u.nama || 'A').trim().charAt(0).toUpperCase()) + '</span><span class="nm"><b>' + esc(u.nama) + '</b><small>' + (u.role === 'superadmin' ? 'Super Admin' : 'Admin Panitia') + '</small></span>';
     $('#burger').innerHTML = ik('menu'); $('.lihat-web').insertAdjacentHTML('afterbegin', ik('buka'));
