@@ -238,7 +238,7 @@
       img.onload = function () {
         var m = 1500, s = Math.min(1, m / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
         var cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, c.width, c.height); cx.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
-        (function coba(q) { c.toBlob(function (b) { if (!b) return gagal('Gambar tidak bisa diproses.'); if (b.size > MAKS_BYTE && q > 0.4) return coba(q - 0.15); if (b.size > MAKS_BYTE) return gagal('Gambar terlalu besar (maks. 2 MB).'); baca(b, file.name.replace(/\.\w+$/, '') + '.jpg', 'image/jpeg'); }, 'image/jpeg', q); })(0.82);
+        (function coba(q, jenis) { c.toBlob(function (b) { if (!b) return gagal('Gambar tidak bisa diproses.'); if (jenis === 'image/webp' && b.type !== 'image/webp') return coba(q, 'image/jpeg'); if (b.size > MAKS_BYTE && q > 0.4) return coba(q - 0.15, jenis); if (b.size > MAKS_BYTE) return gagal('Gambar terlalu besar (maks. 2 MB).'); baca(b, file.name.replace(/\.\w+$/, '') + (jenis === 'image/webp' ? '.webp' : '.jpg'), jenis); }, jenis, q); })(0.82, 'image/webp');
       };
       img.onerror = function () { URL.revokeObjectURL(url); gagal('Gambar tidak bisa dibuka. Coba berkas lain.'); }; img.src = url;
     });

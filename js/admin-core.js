@@ -15,7 +15,7 @@
     matatutup: 'M17.9 17.9A10.1 10.1 0 0 1 12 20c-7 0-11-8-11-8a18.5 18.5 0 0 1 5.1-5.9M9.9 4.2A9.1 9.1 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.2 3.2M1 1l22 22',
     sampah: 'M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6', pena: 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',
     silang: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM15 9l-6 6M9 9l6 6', centangl: 'M22 11.1V12a10 10 0 1 1-5.9-9.1M22 4 12 14l-3-3', centang: 'M20 6 9 17l-5-5', x: 'M18 6 6 18M6 6l12 12',
-    plus: 'M12 5v14M5 12h14', link: 'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7', tabel: 'M3 3h18v18H3zM3 9h18M3 15h18M9 3v18',
+    unggah: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12', plus: 'M12 5v14M5 12h14', link: 'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7', tabel: 'M3 3h18v18H3zM3 9h18M3 15h18M9 3v18',
     buka: 'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3', lock: 'M5 11h14v10H5zM7 11V7a5 5 0 0 1 10 0v4', menu: 'M4 6h16M4 12h16M4 18h16',
     panahkiri: 'M19 12H5M11 18l-6-6 6-6', panah: 'M5 12h14M13 6l6 6-6 6', kanan: 'm9 18 6-6-6-6', kiri: 'm15 18-6-6 6-6', cari: 'm21 21-4.3-4.3M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z',
     chat: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z', unduh: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3', peringatan: 'M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01',
@@ -34,7 +34,7 @@
   function tglWaktu(s) { var m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/); return m ? (+m[3]) + ' ' + BLN[+m[2] - 1] + ' ' + m[1] + ', ' + m[4] + '.' + m[5] + ' WIB' : tgl(s); }
   function awan() { return '<svg class="awan" viewBox="0 0 90 70" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 54a14 14 0 0 1-1-28 20 20 0 0 1 38-4 16 16 0 0 1 8 32z"/><path d="M34 38v.01M54 38v.01M38 46c4 4 10 4 14 0"/></svg>'; }
   function foto(url, ikon) { return '<span class="foto thumb"><span class="ikon">' + ik(ikon || 'gambar') + '</span>' + (url ? '<img src="' + esc(url) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' : '') + '</span>'; }
-  function thumbDrive(u) { u = String(u || '').trim(); if (/^icons\/[\w.\-]+$/i.test(u)) return u; var m = u.match(/drive\.google\.com\/file\/d\/([\w-]{20,})/) || u.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?[^#]*id=([\w-]{20,})/); return m ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w400' : (/^https?:\/\//i.test(u) ? u : ''); }
+  function thumbDrive(u) { u = String(u || '').trim(); if (/^icons\/[\w.\-]+$/i.test(u) || /^data:image\/svg\+xml;base64,[A-Za-z0-9+\/=]+$/.test(u)) return u; var m = u.match(/drive\.google\.com\/file\/d\/([\w-]{20,})/) || u.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?[^#]*id=([\w-]{20,})/); return m ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w400' : (/^https?:\/\//i.test(u) ? u : ''); }
   document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.closest('.foto')) t.remove(); }, true);
   var STATUS = ['Baru', 'Terverifikasi', 'Diterima', 'Cadangan', 'Ditolak'];
   function pill(s) { return '<span class="pill ' + esc(s) + '">' + esc(s) + '</span>'; }
